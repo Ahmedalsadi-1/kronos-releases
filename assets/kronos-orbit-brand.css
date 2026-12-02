@@ -1,0 +1,5 @@
+.os-wordmark .os-brand-icon {
+    -webkit-mask-image: url("./kronos-orbit.svg") !important;
+    mask-image: url("./kronos-orbit.svg") !important;
+    background: currentColor;
+}
