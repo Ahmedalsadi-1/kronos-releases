@@ -1,0 +1,35 @@
+/* Progress through the desktop tour without taking over the scroll wheel. */
+.os-tour{overflow:clip}
+.os-tour .tour-detail{color:#fff;text-shadow:0 1px 5px #060913,0 1px 14px #000}
+.os-tour .tour-detail p{color:#fff}
+.k-tour-nav{--pct:0%;position:fixed;z-index:42;bottom:max(18px,env(safe-area-inset-bottom));right:clamp(18px,3vw,52px);font:500 14px/1.25 "Instrument Sans Variable",system-ui,sans-serif;color:white;transition:opacity .18s,translate .26s;isolation:isolate}
+.k-tour-nav[hidden]{display:none}
+.k-tour-nav>button,.k-tour-nav>div{border:1px solid #ffffff38;color:inherit;background:#11151ee6;box-shadow:0 4px 24px #08122024;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.k-tour-nav button{font:inherit;color:white;cursor:pointer}
+.k-tour-nav>button{display:flex;align-items:center;gap:12px;border-radius:25px;padding:9px 16px 9px 10px;min-height:46px}
+.k-tour-nav>button:before{content:"";width:24px;height:24px;background:conic-gradient(#c6e4ff var(--pct),#ffffff48 0);mask:radial-gradient(circle,transparent 55%,black 57%);border-radius:100%}
+.k-tour-nav>button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;rotate:-45deg;margin:4px 0 0 5px}
+.k-tour-nav>button[aria-expanded=true]:after{rotate:135deg;margin-top:-2px}
+.k-tour-nav>div{position:absolute;right:0;bottom:calc(100% + 10px);width:min(274px,88vw);border-radius:18px;padding:8px;overflow:auto;max-height:calc(100svh - 168px)}
+.k-tour-nav>div button{display:flex;align-items:center;background:transparent;width:100%;font-size:15px;border:0;text-align:left;border-radius:11px;padding:12px 16px;min-height:44px}
+.k-tour-nav>div button[aria-current],.k-tour-nav>div button:hover{background:#ffffff1c}
+.k-tour-nav>div button[aria-current]:after{content:"";border-radius:50%;width:7px;height:7px;background:#b0dcff;margin-left:auto}
+.k-tour-nav button:focus-visible{outline:2px solid #acd4ff;outline-offset:3px}
+@media(max-width:820px){
+.k-tour-nav{bottom:auto;top:calc(var(--header-height,64px) + 6px);right:12px;opacity:0;pointer-events:none;translate:0 -8px}
+.k-tour-nav[data-moving],.k-tour-nav:focus-within,.k-tour-nav:has([aria-expanded=true]){opacity:1;pointer-events:auto;translate:0}
+.k-tour-nav>button{min-height:42px;padding-block:6px;font-size:13px}
+.k-tour-nav>div{bottom:auto;top:calc(100% + 7px)}
+}
+@keyframes k-portal{from{clip-path:inset(0 4vw 0 round 3vw);opacity:.77}to{clip-path:inset(0 0 0 round 0);opacity:1}}
+@keyframes k-lift{from{translate:0 5svh;opacity:.28}to{translate:0 0;opacity:1}}
+@keyframes k-near{from{scale:.95;translate:0 6svh}to{scale:1;translate:0 0}}
+@supports (animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+html[data-motion=live] main>section:is(.os-story,.os-workspace,.room-scene,.kit,.os-labs,.os-faq){
+ animation:k-portal linear both;animation-timeline:view();animation-range:entry 0% entry 49%}
+html[data-motion=live] main>section:not(.os-tour) h2{
+ animation:k-lift linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+html[data-motion=live] :is(.story-stage,.lab-viewer,.os-workspace .canvas-capture){
+ animation:k-near linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}}
